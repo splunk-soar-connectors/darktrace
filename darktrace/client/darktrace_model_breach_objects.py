@@ -127,7 +127,7 @@ class ModelBreachArtifact:
         cef["modelBreachId"] = self.source_data_identifier
         cef["modelBreachUrl"] = f"{base_url}/#modelbreach/{self.source_data_identifier!s}"
 
-        if "System" != self.type:
+        if self.type != "System":
             cef["deviceId"] = nget(model_breach, "device", "did")
             cef["deviceAddress"] = nget(model_breach, "device", "ip")
             cef["deviceHostname"] = nget(model_breach, "device", "hostname")

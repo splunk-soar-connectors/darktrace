@@ -36,7 +36,6 @@ from typing import TYPE_CHECKING, Optional, Union
 
 import requests
 
-
 if TYPE_CHECKING:
     import phantom.app as phantom  # noqa: F401
     from phantom.action_result import ActionResult
@@ -56,7 +55,6 @@ from ..darktrace_consts import (
 )
 from ..darktrace_utils import now, stringify_data
 from .darktrace_resp_processer import process_response
-
 
 if TYPE_CHECKING:
     from darktrace_connector import DarktraceConnector
