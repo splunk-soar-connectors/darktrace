@@ -74,7 +74,9 @@ class AIAnalystArtifact:
 
     def __init__(self, incident: dict[str, Any], container_id: str, base_url: str):
         start_time = nget(incident, "periods", 0, "start")
-        start_formatted = datetime.fromtimestamp(start_time // 1000).strftime("%Y-%m-%dT%H:%M:%S.00Z")
+        start_formatted = datetime.fromtimestamp(start_time // 1000).strftime(
+            "%Y-%m-%dT%H:%M:%S.00Z"
+        )
         end_time = nget(incident, "periods", 0, "end")
         end_formatted = datetime.fromtimestamp(end_time / 1000).strftime("%Y-%m-%dT%H:%M:%S.00Z")
 
@@ -94,7 +96,9 @@ class AIAnalystArtifact:
         self.summary = incident.get("summary", "")
         self.cef = self.get_cef(breach_devices, base_url, current_group)
 
-    def get_cef(self, breach_devices: list[dict[str, Any]], base_url: str, current_group: str) -> dict[str, Any]:
+    def get_cef(
+        self, breach_devices: list[dict[str, Any]], base_url: str, current_group: str
+    ) -> dict[str, Any]:
         """Get the CEF (Common Event Format) data from the model breach devices"""
         cef = dict()
         if breach_devices:

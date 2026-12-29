@@ -46,7 +46,9 @@ class ModelBreachHandler(DarktraceHandler):
         model_breach_id = int(self.param["model_breach_id"])
         message = self.param["message"]
 
-        action_status, comment_result = self._client.post_model_breach_comment(self.action_result, model_breach_id, message)
+        action_status, comment_result = self._client.post_model_breach_comment(
+            self.action_result, model_breach_id, message
+        )
 
         if phantom.is_fail(action_status):
             self.save_progress("Failed posting comment to model breach")
@@ -66,7 +68,9 @@ class ModelBreachHandler(DarktraceHandler):
 
         model_breach_id = int(self.param["model_breach_id"])
 
-        action_status, breach_result = self._client.acknowledge_breach(self.action_result, model_breach_id)
+        action_status, breach_result = self._client.acknowledge_breach(
+            self.action_result, model_breach_id
+        )
 
         if phantom.is_fail(action_status):
             self.save_progress("Failed acknowledge action to model breach")
@@ -86,7 +90,9 @@ class ModelBreachHandler(DarktraceHandler):
 
         model_breach_id = int(self.param["model_breach_id"])
 
-        action_status, breach_result = self._client.unacknowledge_breach(self.action_result, model_breach_id)
+        action_status, breach_result = self._client.unacknowledge_breach(
+            self.action_result, model_breach_id
+        )
 
         if phantom.is_fail(action_status):
             self.save_progress("Failed unacknowledge action to model breach")
@@ -105,7 +111,9 @@ class ModelBreachHandler(DarktraceHandler):
         """
 
         model_breach_id = int(self.param["model_breach_id"])
-        action_status, comments = self._client.get_breach_comments(self.action_result, model_breach_id)
+        action_status, comments = self._client.get_breach_comments(
+            self.action_result, model_breach_id
+        )
 
         if phantom.is_fail(action_status):
             self.save_progress("Failed getting model breach comments")
@@ -128,7 +136,9 @@ class ModelBreachHandler(DarktraceHandler):
 
         model_breach_id = int(self.param["model_breach_id"])
 
-        action_status, connections = self._client.get_breach_connections(self.action_result, model_breach_id)
+        action_status, connections = self._client.get_breach_connections(
+            self.action_result, model_breach_id
+        )
 
         if phantom.is_fail(action_status):
             self.save_progress("Failed model breach connection")

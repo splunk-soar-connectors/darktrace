@@ -31,7 +31,10 @@ from typing import Any, Optional
 import phantom.app as phantom
 
 from darktrace.client.darktrace_ai_analyst_objects import AIAnalystArtifact, AIAnalystContainer
-from darktrace.client.darktrace_model_breach_objects import ModelBreachArtifact, ModelBreachContainer
+from darktrace.client.darktrace_model_breach_objects import (
+    ModelBreachArtifact,
+    ModelBreachContainer,
+)
 
 from ..darktrace_utils import now
 from .darktrace_handler import DarktraceHandler
@@ -99,7 +102,9 @@ class PollHandler(DarktraceHandler):
         """Poll for model breaches"""
 
         self.debug_print("Polling Darktrace model breaches")
-        action_status, model_breaches = self._client.get_model_breaches(self.action_result, start_datetime, end_datetime)
+        action_status, model_breaches = self._client.get_model_breaches(
+            self.action_result, start_datetime, end_datetime
+        )
 
         if phantom.is_fail(action_status):
             self.save_progress("Failed posting tag to device")
@@ -131,7 +136,9 @@ class PollHandler(DarktraceHandler):
 
         return error_occurred
 
-    def _save_model_breach(self, model_breach_dict: dict[str, Any]) -> tuple[str, Optional[ModelBreachContainer]]:
+    def _save_model_breach(
+        self, model_breach_dict: dict[str, Any]
+    ) -> tuple[str, Optional[ModelBreachContainer]]:
         """Construct and save a container from a model breach"""
 
         model_breach_container = ModelBreachContainer(model_breach_dict)
@@ -147,10 +154,14 @@ class PollHandler(DarktraceHandler):
         self.save_progress(f"Container saved - {container_id}")
         return container_id, model_breach_container  # type: ignore
 
-    def _create_model_breach_artifacts(self, container: ModelBreachContainer, model_breach_dict: dict[str, Any], container_id: str):
+    def _create_model_breach_artifacts(
+        self, container: ModelBreachContainer, model_breach_dict: dict[str, Any], container_id: str
+    ):
         """Construct artifacts from a model breach"""
 
-        model_breach_artifact = ModelBreachArtifact(container, model_breach_dict, container_id, self._client.base_url)
+        model_breach_artifact = ModelBreachArtifact(
+            container, model_breach_dict, container_id, self._client.base_url
+        )
         artifact = dataclasses.asdict(model_breach_artifact)
         creation_status, creation_msg, artifact_id_list = self.save_artifacts([artifact])
         if phantom.is_fail(creation_status):
@@ -165,7 +176,9 @@ class PollHandler(DarktraceHandler):
         """Poll for AI Analyst incidents"""
 
         self.debug_print("Polling Darktrace AI Analyst incidents")
-        action_status, raw_incident_events = self._client.get_ai_analyst_incidents(self.action_result, start_datetime, end_datetime)
+        action_status, raw_incident_events = self._client.get_ai_analyst_incidents(
+            self.action_result, start_datetime, end_datetime
+        )
 
         if phantom.is_fail(action_status):
             self.save_progress("Failed posting tag to device")
@@ -220,7 +233,9 @@ class PollHandler(DarktraceHandler):
         if phantom.is_fail(action_status):
             self.debug_print(creation_msg)
             self.save_progress(f"Error creating container for AIAnalyst Incident {creation_msg}")
-            self.action_result.set_status(phantom.APP_ERROR, f"Error creating container for pbid {creation_msg}")
+            self.action_result.set_status(
+                phantom.APP_ERROR, f"Error creating container for pbid {creation_msg}"
+            )
             return ""
         self.save_progress(f"Container saved - {container_id}")
         return container_id  # type: ignore
@@ -235,7 +250,9 @@ class PollHandler(DarktraceHandler):
         for incident in incident_events:
             ai_analyst_artifact = AIAnalystArtifact(incident, container_id, self._client.base_url)
             incident_artifact = dataclasses.asdict(ai_analyst_artifact)
-            related_breach_artifacts = ai_analyst_artifact.get_breach_artifacts(incident, self._client.base_url)
+            related_breach_artifacts = ai_analyst_artifact.get_breach_artifacts(
+                incident, self._client.base_url
+            )
             artifacts = [incident_artifact, *related_breach_artifacts]
             creation_status, creation_msg, artifact_ids = self.save_artifacts(artifacts)
 

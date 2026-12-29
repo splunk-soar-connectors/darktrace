@@ -54,7 +54,9 @@ class ModelBreachContainer:
         is_compliance = nget(model_breach, "model", "then", "compliance")
 
         if is_compliance or severity:
-            self.severity = SplunkSeverity.from_category("Compliance" if is_compliance else severity).value
+            self.severity = SplunkSeverity.from_category(
+                "Compliance" if is_compliance else severity
+            ).value
         else:
             self.severity = SplunkSeverity.from_score(score).value
 
@@ -67,7 +69,9 @@ class ModelBreachContainer:
         device_name = get_device_name(devicelabel, hostname, ip, category)
 
         self.name = f"{device_name} breached model {category} with a score of {score}%"
-        self.description = f"{device_name} ({did}) breached model {category} ({pbid}) with a score of {score}%"
+        self.description = (
+            f"{device_name} ({did}) breached model {category} ({pbid}) with a score of {score}%"
+        )
 
         self.start_time = time_formatted
         self.source_data_identifier = pbid
@@ -136,6 +140,8 @@ class ModelBreachArtifact:
             if antigena is not None:
                 cef["antigenaAction"] = antigena.get("action")
                 cef["antigenaDuration"] = str(timedelta(seconds=antigena.get("duration")))
-                cef["antigenaNote"] = "Use the post tag action to trigger antigena actions for deployments in human confirmation mode"
+                cef["antigenaNote"] = (
+                    "Use the post tag action to trigger antigena actions for deployments in human confirmation mode"
+                )
 
         return cef

@@ -78,7 +78,9 @@ class DarktraceClient:
             config["tls_verify"],
         )
 
-    def __init__(self, base_url: str, token: str, private_token: str, use_tls_certificate: bool = True):
+    def __init__(
+        self, base_url: str, token: str, private_token: str, use_tls_certificate: bool = True
+    ):
         self.base_url = base_url
         self._token = token
         self._private_token = private_token
@@ -86,24 +88,38 @@ class DarktraceClient:
 
     def test_connectivity(self, action_result: "ActionResult") -> tuple[bool, dict]:
         """Call the summary statistics endpoint to test connecting to the Darktrace Box"""
-        return self.get(action_result, TEST_CONNECTIVITY_ENDPOINT, params={"responsedata": "subnets"})  # type: ignore
+        return self.get(
+            action_result, TEST_CONNECTIVITY_ENDPOINT, params={"responsedata": "subnets"}
+        )  # type: ignore
 
-    def get_device_summary(self, action_result: "ActionResult", device_id: int) -> tuple[bool, dict]:
+    def get_device_summary(
+        self, action_result: "ActionResult", device_id: int
+    ) -> tuple[bool, dict]:
         """Get a device summary"""
         return self.get(action_result, DEVICE_SUMMARY_ENDPOINT, params={"did": device_id})  # type: ignore
 
-    def get_tags_for_device(self, action_result: "ActionResult", device_id: int) -> tuple[bool, list[dict]]:
+    def get_tags_for_device(
+        self, action_result: "ActionResult", device_id: int
+    ) -> tuple[bool, list[dict]]:
         """Get the tags on a device"""
         return self.get(action_result, TAG_ENTITIES_ENDPOINT, params={"did": device_id})  # type: ignore
 
-    def post_tag_to_device(self, action_result: "ActionResult", device_id: int, tag: str, duration: Optional[int] = None) -> tuple[bool, dict]:
+    def post_tag_to_device(
+        self,
+        action_result: "ActionResult",
+        device_id: int,
+        tag: str,
+        duration: Optional[int] = None,
+    ) -> tuple[bool, dict]:
         """Tag a device for a specified duration (or indefinitely if unspecified)"""
         data = {"did": device_id, "tag": tag}
         if duration:
             data["duration"] = duration
         return self.post(action_result, TAG_ENTITIES_ENDPOINT, data, urlencoded=True)  # type: ignore
 
-    def get_tagged_devices(self, action_result: "ActionResult", tag: str) -> tuple[bool, dict[str, list[dict]]]:
+    def get_tagged_devices(
+        self, action_result: "ActionResult", tag: str
+    ) -> tuple[bool, dict[str, list[dict]]]:
         """Get devices with a specific tag"""
         params = {"tag": tag, "fulldevicedetails": "true"}
         return self.get(action_result, TAG_ENTITIES_ENDPOINT, params=params)  # type: ignore
@@ -112,30 +128,46 @@ class DarktraceClient:
         """Get Darktrace data about a device ID"""
         return self.get(action_result, DEVICES_ENDPOINT, params={"did": device_id})  # type: ignore
 
-    def post_model_breach_comment(self, action_result: "ActionResult", model_breach_id: int, comment: str) -> tuple[bool, Optional[dict]]:
+    def post_model_breach_comment(
+        self, action_result: "ActionResult", model_breach_id: int, comment: str
+    ) -> tuple[bool, Optional[dict]]:
         """Post a comment on a model breach"""
         query_uri = f"{MODEL_BREACH_ENDPOINT}/{model_breach_id}{COMMENT_BREACH}"
         return self.post(action_result, query_uri, json={"message": comment})  # type: ignore
 
-    def acknowledge_breach(self, action_result: "ActionResult", model_breach_id: int) -> tuple[bool, Optional[dict]]:
+    def acknowledge_breach(
+        self, action_result: "ActionResult", model_breach_id: int
+    ) -> tuple[bool, Optional[dict]]:
         """Acknowledge a model breach"""
         query = f"{MODEL_BREACH_ENDPOINT}/{model_breach_id}{ACK_BREACH}"
         return self.post(action_result, query, data={"acknowledge": "true"})  # type: ignore
 
-    def unacknowledge_breach(self, action_result: "ActionResult", model_breach_id: int) -> tuple[bool, Optional[dict]]:
+    def unacknowledge_breach(
+        self, action_result: "ActionResult", model_breach_id: int
+    ) -> tuple[bool, Optional[dict]]:
         """Unacknowledge a model breach"""
         query = f"{MODEL_BREACH_ENDPOINT}/{model_breach_id}{UNACK_BREACH}"
         return self.post(action_result, query, data={"unacknowledge": "true"})  # type: ignore
 
-    def get_breach_comments(self, action_result: "ActionResult", model_breach_id: int) -> tuple[bool, Optional[list[dict]]]:
+    def get_breach_comments(
+        self, action_result: "ActionResult", model_breach_id: int
+    ) -> tuple[bool, Optional[list[dict]]]:
         """Get comments on a model breach"""
-        return self.get(action_result, MODEL_BREACH_COMMENT_ENDPOINT, params={"pbid": model_breach_id})  # type: ignore
+        return self.get(
+            action_result, MODEL_BREACH_COMMENT_ENDPOINT, params={"pbid": model_breach_id}
+        )  # type: ignore
 
-    def get_breach_connections(self, action_result: "ActionResult", model_breach_id: int) -> tuple[bool, Optional[list[dict]]]:
+    def get_breach_connections(
+        self, action_result: "ActionResult", model_breach_id: int
+    ) -> tuple[bool, Optional[list[dict]]]:
         """Get connection data associated to a model breach"""
-        return self.get(action_result, MODEL_BREACH_CONNECTIONS_ENDPOINT, params={"pbid": model_breach_id})  # type: ignore
+        return self.get(
+            action_result, MODEL_BREACH_CONNECTIONS_ENDPOINT, params={"pbid": model_breach_id}
+        )  # type: ignore
 
-    def get_model_breaches(self, action_result: "ActionResult", start_time: datetime, end_time: datetime) -> tuple[bool, Optional[list[dict]]]:
+    def get_model_breaches(
+        self, action_result: "ActionResult", start_time: datetime, end_time: datetime
+    ) -> tuple[bool, Optional[list[dict]]]:
         """Get model breach data in a time range"""
         params = {
             "from": start_time.strftime("%Y-%m-%dT%H:%M:%S.00Z"),
@@ -157,10 +189,18 @@ class DarktraceClient:
         return self.get(action_result, AI_ANALYST_ENDPOINT, params=params)  # type: ignore
 
     def post(
-        self, action_result: "ActionResult", query_uri: str, data: Optional[dict] = None, json: Optional[dict] = None, urlencoded: bool = False
+        self,
+        action_result: "ActionResult",
+        query_uri: str,
+        data: Optional[dict] = None,
+        json: Optional[dict] = None,
+        urlencoded: bool = False,
     ) -> tuple[bool, Optional[Union[dict, list[dict]]]]:
         """Make an HTTP POST request to the Darktrace API"""
-        return process_response(self._request(query_uri, method="POST", data=data, json=json, urlencoded=urlencoded), action_result)
+        return process_response(
+            self._request(query_uri, method="POST", data=data, json=json, urlencoded=urlencoded),
+            action_result,
+        )
 
     def get(
         self, action_result: "ActionResult", query_uri: str, params: Optional[dict] = None
@@ -182,7 +222,9 @@ class DarktraceClient:
 
         url = f"{self.base_url}{query_uri}"
         headers = {
-            **self._create_headers(query_uri, params or data or json or None, urlencoded=urlencoded, is_json=bool(json)),
+            **self._create_headers(
+                query_uri, params or data or json or None, urlencoded=urlencoded, is_json=bool(json)
+            ),
             **(headers or {}),
         }
 
@@ -205,7 +247,11 @@ class DarktraceClient:
         )
 
     def _create_headers(
-        self, query_uri: str, query_data: Optional[dict] = None, urlencoded: bool = False, is_json: bool = False
+        self,
+        query_uri: str,
+        query_data: Optional[dict] = None,
+        urlencoded: bool = False,
+        is_json: bool = False,
     ) -> dict[str, str]:
         """Create headers required for successful authentication"""
         date = now().isoformat(timespec="auto")
@@ -221,7 +267,9 @@ class DarktraceClient:
                 "Content-Type": "application/x-www-form-urlencoded; charset=UTF-8",
             }
 
-    def _create_signature(self, query_uri: str, date: str, query_data: Optional[dict] = None, is_json: bool = False) -> str:
+    def _create_signature(
+        self, query_uri: str, date: str, query_data: Optional[dict] = None, is_json: bool = False
+    ) -> str:
         """Create signature from Darktrace private token"""
         if is_json:
             query_string = f"?{json.dumps(query_data)}"

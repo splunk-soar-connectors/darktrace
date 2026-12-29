@@ -42,7 +42,9 @@ class DeviceHandler(DarktraceHandler):
 
         device_id = int(self.param["device_id"])
 
-        action_status, device_description = self._client.get_device_summary(self.action_result, device_id)
+        action_status, device_description = self._client.get_device_summary(
+            self.action_result, device_id
+        )
 
         if phantom.is_fail(action_status):
             self.save_progress("Failed retrieving device summary")
@@ -61,7 +63,9 @@ class DeviceHandler(DarktraceHandler):
 
         device_id = int(self.param["device_id"])
 
-        action_status, device_model_breaches = self._client.get_device_summary(self.action_result, device_id)
+        action_status, device_model_breaches = self._client.get_device_summary(
+            self.action_result, device_id
+        )
 
         if phantom.is_fail(action_status):
             self.save_progress("Failed retrieving device model breaches")
@@ -134,7 +138,9 @@ class DeviceHandler(DarktraceHandler):
         tag = self.param["tag"]
         duration = int(self.param["duration"]) if "duration" in self.param else None
 
-        action_status, tag_result = self._client.post_tag_to_device(self.action_result, device_id, tag, duration)
+        action_status, tag_result = self._client.post_tag_to_device(
+            self.action_result, device_id, tag, duration
+        )
 
         if phantom.is_fail(action_status):
             self.save_progress("Failed posting tag to device")
@@ -175,10 +181,15 @@ class DeviceHandler(DarktraceHandler):
             score = nget(model_breach, "score")
 
             if is_compliance or severity:
-                severity = SplunkSeverity.from_category("Compliance" if is_compliance else severity).value
+                severity = SplunkSeverity.from_category(
+                    "Compliance" if is_compliance else severity
+                ).value
             else:
                 severity = SplunkSeverity.from_score(score).value
 
-            model_breach_additional_info[str(i)] = {"severity": severity, "darktrace_url": f"{self._client.base_url}/#modelbreach/{pbid!s}"}
+            model_breach_additional_info[str(i)] = {
+                "severity": severity,
+                "darktrace_url": f"{self._client.base_url}/#modelbreach/{pbid!s}",
+            }
 
         self.action_result.update_summary(model_breach_additional_info)

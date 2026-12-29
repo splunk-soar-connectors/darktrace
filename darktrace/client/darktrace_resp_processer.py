@@ -36,18 +36,24 @@ from bs4 import BeautifulSoup
 from phantom.action_result import ActionResult
 
 
-def _process_empty_response(response: requests.Response, action_result: ActionResult) -> tuple[bool, Optional[dict]]:
+def _process_empty_response(
+    response: requests.Response, action_result: ActionResult
+) -> tuple[bool, Optional[dict]]:
     """Handler for an empty response. Always errors as never expected."""
     if response.status_code == 200:
         return (phantom.APP_SUCCESS, {})
 
     return (
-        action_result.set_status(phantom.APP_ERROR, "Empty response and no information in the header"),
+        action_result.set_status(
+            phantom.APP_ERROR, "Empty response and no information in the header"
+        ),
         None,
     )
 
 
-def _process_html_response(response: requests.Response, action_result: ActionResult) -> tuple[bool, Optional[dict]]:
+def _process_html_response(
+    response: requests.Response, action_result: ActionResult
+) -> tuple[bool, Optional[dict]]:
     """Handler for an HTML response. Always errors as HTML is never expected."""
 
     status_code = response.status_code
@@ -67,7 +73,9 @@ def _process_html_response(response: requests.Response, action_result: ActionRes
     return (action_result.set_status(phantom.APP_ERROR, message), None)
 
 
-def _process_json_response(resp: requests.Response, action_result: ActionResult) -> tuple[bool, Optional[Any]]:
+def _process_json_response(
+    resp: requests.Response, action_result: ActionResult
+) -> tuple[bool, Optional[Any]]:
     """
     Handler for a JSON response.
     Tries to return the JSON from the response and errors if this fails.
@@ -77,7 +85,9 @@ def _process_json_response(resp: requests.Response, action_result: ActionResult)
         resp_json = resp.json()
     except requests.JSONDecodeError as excep:
         return (
-            action_result.set_status(phantom.APP_ERROR, "Unable to parse JSON response.", exception=excep),
+            action_result.set_status(
+                phantom.APP_ERROR, "Unable to parse JSON response.", exception=excep
+            ),
             None,
         )
 
@@ -92,7 +102,9 @@ def _process_json_response(resp: requests.Response, action_result: ActionResult)
     return (action_result.set_status(phantom.APP_ERROR, message), None)
 
 
-def process_response(resp: requests.Response, action_result: ActionResult) -> tuple[bool, Optional[Union[dict, list[dict]]]]:
+def process_response(
+    resp: requests.Response, action_result: ActionResult
+) -> tuple[bool, Optional[Union[dict, list[dict]]]]:
     """
     Process a response from the Darktrace API. Only returns a success for JSON responses or empty 200 responses
     """
