@@ -1,7 +1,7 @@
 # Darktrace
 
 Publisher: Darktrace <br>
-Connector Version: 1.1.0 <br>
+Connector Version: 1.2.0 <br>
 Product Vendor: Darktrace <br>
 Product Name: Darktrace <br>
 Minimum Product Version: 7.0.0
