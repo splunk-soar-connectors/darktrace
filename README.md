@@ -4,7 +4,7 @@ Publisher: Darktrace <br>
 Connector Version: 1.1.0 <br>
 Product Vendor: Darktrace <br>
 Product Name: Darktrace <br>
-Minimum Product Version: 5.3.0
+Minimum Product Version: 7.0.0
 
 This app integrates with Darktrace to perform investigative and containment actions
 
