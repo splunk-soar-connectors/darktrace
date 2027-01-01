@@ -11,7 +11,7 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
-# File: darktrace_resp_processer.py
+# This source file is darktrace_resp_processer.py.
 #
 # Licensed under the Apache License, Version 2.0 (the "License");
 # you may not use this file except in compliance with the License.
@@ -95,8 +95,8 @@ def _process_json_response(
         return (phantom.APP_SUCCESS, resp_json)
 
     message = (
+        # Report the response without echoing the request URL or body.
         f"Error from server. Status Code: {resp.status_code} Data from server: {resp.text.replace('{', '{{').replace('}', '}}')}"
-        # f"Original request: Url - {resp.request.url} Body - {resp.request.body}"
     )
 
     return (action_result.set_status(phantom.APP_ERROR, message), None)
